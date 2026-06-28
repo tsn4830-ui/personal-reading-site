@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Sample clinical paper feed</title>
+    <item>
+      <title>Frailty-guided blood pressure targets in older adults with chronic kidney disease</title>
+      <link>https://example.org/papers/frailty-bp-ckd</link>
+      <description>Older adults with CKD may need individualized blood pressure targets that balance kidney outcomes, falls, and orthostatic symptoms. DOI: 10.1000/ckd-frailty-bp</description>
+      <pubDate>Sat, 27 Jun 2026 07:30:00 +0800</pubDate>
+      <source>Clinical RSS</source>
+    </item>
+    <item>
+      <title>SGLT2 inhibitor continuation after acute decompensated heart failure discharge</title>
+      <link>https://example.org/papers/sglt2i-discharge-hf</link>
+      <description>A pragmatic hospital discharge study reviews safety signals and readmission outcomes after SGLT2 inhibitor continuation. DOI: 10.1000/sglt2i-hf-discharge</description>
+      <pubDate>Fri, 26 Jun 2026 07:30:00 +0800</pubDate>
+      <source>Clinical RSS</source>
+    </item>
+    <item>
+      <title>Exercise and bisphosphonate adherence in osteoporosis clinic follow-up</title>
+      <link>https://example.org/papers/osteoporosis-adherence</link>
+      <description>Open access quality-improvement report on combining resistance exercise counseling with osteoporosis medication adherence tracking.</description>
+      <pubDate>Thu, 25 Jun 2026 07:30:00 +0800</pubDate>
+      <source>Clinical RSS</source>
+    </item>
+  </channel>
+</rss>

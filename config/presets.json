@@ -1,0 +1,47 @@
+{
+  "cardiorenal_metabolic": {
+    "label": "心腎代謝",
+    "queries": [
+      {
+        "name": "HF SGLT2i and GLP-1",
+        "query": "(heart failure[Title/Abstract]) AND (SGLT2 inhibitor OR GLP-1 OR semaglutide OR tirzepatide)",
+        "max_results": 20,
+        "include_abstracts": true
+      },
+      {
+        "name": "CKD diabetes hypertension",
+        "query": "(chronic kidney disease[Title/Abstract] OR CKD[Title/Abstract]) AND (diabetes OR hypertension)",
+        "max_results": 20,
+        "include_abstracts": true
+      }
+    ]
+  },
+  "geriatrics_bone": {
+    "label": "老年骨鬆與衰弱",
+    "queries": [
+      {
+        "name": "Frailty older adults internal medicine",
+        "query": "(frailty[Title/Abstract]) AND (older adults OR elderly OR geriatric)",
+        "max_results": 20,
+        "include_abstracts": true
+      },
+      {
+        "name": "Osteoporosis medication adherence",
+        "query": "(osteoporosis[Title/Abstract]) AND (bisphosphonate OR denosumab OR romosozumab OR adherence)",
+        "max_results": 20,
+        "include_abstracts": true
+      }
+    ]
+  },
+  "hospital_medicine": {
+    "label": "住院醫學",
+    "queries": [
+      {
+        "name": "Deprescribing hospital discharge",
+        "query": "(deprescribing[Title/Abstract]) AND (hospital discharge OR inpatient)",
+        "max_results": 20,
+        "include_abstracts": true
+      }
+    ]
+  }
+}

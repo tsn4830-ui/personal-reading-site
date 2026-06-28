@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>個人讀書小站</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主選單">
+        <div class="brand">
+          <div class="brand-mark">讀</div>
+          <div>
+            <h1>個人讀書小站</h1>
+            <p>論文 RSS 與閱讀工作台</p>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="today">今日清單</button>
+          <button class="nav-item" type="button" data-view="library">收藏庫</button>
+          <button class="nav-item" type="button" data-view="upload">文章上傳</button>
+          <button class="nav-item" type="button" data-view="settings">來源設定</button>
+        </nav>
+
+        <section class="sync-panel" aria-label="同步狀態">
+          <div class="sync-row">
+            <span>RSS</span>
+            <strong id="rssCount">0 篇</strong>
+          </div>
+          <div class="sync-row">
+            <span>Zotero</span>
+            <strong id="zoteroCount">0 收藏</strong>
+          </div>
+          <div class="sync-row">
+            <span>Open Access</span>
+            <strong id="oaCount">0 可下載</strong>
+          </div>
+          <div class="sync-row">
+            <span>SFX 館藏</span>
+            <strong id="sfxCount">0 命中</strong>
+          </div>
+          <div class="sync-note" id="dataStatus">尚未載入資料</div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">每天早上自動更新</p>
+            <h2 id="viewTitle">今日論文清單</h2>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>搜尋</span>
+              <input id="searchInput" type="search" placeholder="疾病、期刊、關鍵字" />
+            </label>
+            <button id="refreshBtn" class="primary-action" type="button">更新清單</button>
+          </div>
+        </header>
+
+        <section id="todayView" class="view active-view">
+          <div class="summary-grid">
+            <article class="metric-card">
+              <span class="metric-label">可能有興趣</span>
+              <strong id="interestCount">0</strong>
+              <p>依你按讚、略過與收藏紀錄排序</p>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">待評讀</span>
+              <strong id="reviewCount">0</strong>
+              <p>含摘要、臨床重點與快速評論欄</p>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">全文可取</span>
+              <strong id="fullTextCount">0</strong>
+              <p>Open Access 或 SFX 館藏命中</p>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="paper-list" aria-label="論文清單">
+              <div class="section-heading">
+                <h3>推薦閱讀</h3>
+                <div class="filter-tabs" role="tablist" aria-label="文章篩選">
+                  <button class="filter-tab active" type="button" data-filter="all">全部</button>
+                  <button class="filter-tab" type="button" data-filter="interested">有興趣</button>
+                  <button class="filter-tab" type="button" data-filter="fulltext">可取全文</button>
+                </div>
+              </div>
+              <div id="paperList" class="papers"></div>
+            </section>
+
+            <aside class="reading-panel" aria-label="評讀面板">
+              <div id="readerEmpty" class="reader-empty">
+                <div class="empty-visual"></div>
+                <h3>選一篇開始評讀</h3>
+                <p>按讚、略過與筆記都會留在本機，之後可接 Zotero API 或後端資料庫。</p>
+              </div>
+              <article id="readerPanel" class="reader-card hidden"></article>
+            </aside>
+          </div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="section-heading">
+            <h3>我的收藏</h3>
+            <button id="exportBtn" class="secondary-action" type="button">匯出 JSON</button>
+          </div>
+          <div id="libraryList" class="papers compact"></div>
+        </section>
+
+        <section id="uploadView" class="view">
+          <div class="upload-zone">
+            <input id="uploadInput" type="file" accept=".txt,.ris,.bib,.json,.md" />
+            <div>
+              <h3>把外面看到的好文章丟進來</h3>
+              <p>支援文字、RIS、BibTeX、Markdown 或 JSON。這一版先建立本機待讀項目，下一步可接 DOI 解析與全文下載。</p>
+            </div>
+          </div>
+          <div class="quick-add">
+            <label>
+              <span>貼上 DOI 或文章網址</span>
+              <input id="quickAddInput" type="text" placeholder="10.xxxx/xxxxx 或 https://..." />
+            </label>
+            <button id="quickAddBtn" class="primary-action" type="button">加入待讀</button>
+          </div>
+          <div id="uploadPreview" class="upload-preview"></div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="settings-grid">
+            <label>
+              <span>RSS 關鍵字</span>
+              <textarea id="keywordInput" rows="5"></textarea>
+            </label>
+            <label>
+              <span>Zotero Collection</span>
+              <input id="zoteroInput" type="text" value="Personal Reading" />
+            </label>
+            <label>
+              <span>SFX Resolver URL</span>
+              <input id="sfxInput" type="url" value="https://sfx.example.edu/sfx_local" />
+            </label>
+            <button id="saveSettingsBtn" class="primary-action" type="button">儲存設定</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

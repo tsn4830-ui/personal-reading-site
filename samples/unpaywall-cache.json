@@ -1,0 +1,15 @@
+{
+  "10.1000/ckd-frailty-bp": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "best_oa_location": null
+  },
+  "10.1000/sglt2i-hf-discharge": {
+    "is_oa": true,
+    "oa_status": "green",
+    "best_oa_location": {
+      "url_for_pdf": "https://example.org/fulltext/sglt2i-hf-discharge.pdf",
+      "url": "https://example.org/fulltext/sglt2i-hf-discharge"
+    }
+  }
+}

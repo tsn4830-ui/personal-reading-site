@@ -1,0 +1,25 @@
+{
+  "keywords": [
+    "heart failure",
+    "CKD",
+    "osteoporosis",
+    "GLP-1",
+    "SGLT2 inhibitor",
+    "frailty",
+    "diabetes",
+    "hypertension"
+  ],
+  "rss_sources": [
+    {
+      "name": "Sample clinical RSS",
+      "url": "samples/sample-rss.xml"
+    }
+  ],
+  "pubmed_queries": [],
+  "zotero_collection": "Personal Reading",
+  "sfx_resolver": "https://sfx.example.edu/sfx_local",
+  "unpaywall_email": "you@example.com",
+  "enable_unpaywall_api": false,
+  "unpaywall_cache": "samples/unpaywall-cache.json",
+  "manual_items": "data/manual_items.json"
+}
