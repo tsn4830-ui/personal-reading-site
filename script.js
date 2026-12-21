@@ -96,19 +96,25 @@ async function loadGeneratedData() {
   }
 }
 
+// serve.py 提供 /api/*；GitHub Pages 等靜態主機沒有後端，改讀 config/profile.json。
+const hasBackend = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+const staticSiteMessage = "此為靜態網站，沒有後端，資料只保存在這個瀏覽器";
+
 async function loadProfile() {
+  const url = hasBackend ? "/api/profile" : `config/profile.json?t=${Date.now()}`;
   try {
-    const response = await fetch("/api/profile", { cache: "no-store" });
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
-    return payload.profile || null;
+    return (hasBackend ? payload.profile : payload) || null;
   } catch (error) {
-    console.info("Profile API unavailable; using browser settings:", error);
+    console.info("Profile unavailable; using browser settings:", error);
     return null;
   }
 }
 
 async function saveProfileSettings(settings) {
+  if (!hasBackend) throw new Error(staticSiteMessage);
   const response = await fetch("/api/profile", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -162,7 +168,11 @@ async function loadState() {
   state.papers = mergeSavedPapers(generated.papers, saved.papers);
   state.generatedAt = generated.generatedAt;
   state.dataErrors = generated.errors;
-  state.settings = { ...state.settings, ...(saved.settings || {}), ...(profile ? settingsFromProfile(profile) : {}) };
+  const profileSettings = profile ? settingsFromProfile(profile) : {};
+  // 有後端時 profile.json 是設定的唯一來源；靜態網站上它只是預設值，瀏覽器內儲存的設定優先。
+  state.settings = hasBackend
+    ? { ...state.settings, ...(saved.settings || {}), ...profileSettings }
+    : { ...state.settings, ...profileSettings, ...(saved.settings || {}) };
   state.selectedId = saved.selectedId || null;
 }
 
@@ -413,6 +423,7 @@ function buildManualPaper(value) {
 }
 
 async function queueManualItem(value) {
+  if (!hasBackend) throw new Error(staticSiteMessage);
   const response = await fetch("/api/manual-items", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
